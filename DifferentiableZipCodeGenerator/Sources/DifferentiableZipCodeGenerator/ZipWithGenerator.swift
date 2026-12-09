@@ -7,6 +7,7 @@ enum ZipWithGenerator {
         import _Differentiation
 
         @inlinable
+        @inline(always)
         public func differentiableZipWith<\(arityRange.map { "C\($0)" }.joined(separator: ", ")), Result>(
         \(arityRange.map { "\(indent(1))_ c\($0): C\($0)" }.joined(separator: ",\n")),
             with transform: @differentiable(reverse) (
