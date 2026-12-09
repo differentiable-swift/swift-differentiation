@@ -28,7 +28,7 @@ let benchmarks: @Sendable () -> Void = {
     func addArity2(
         _ name: String,
         n: Int,
-        kernel: @escaping @differentiable(reverse) ([Float], [Float]) -> [Float]
+        kernel: @escaping @Sendable @differentiable(reverse) ([Float], [Float]) -> [Float]
     ) {
         Benchmark("zipWith2.\(name).value.n=\(n)") { benchmark, input in
             let (lhs, rhs) = input
@@ -65,7 +65,7 @@ let benchmarks: @Sendable () -> Void = {
     func addArity8(
         _ name: String,
         n: Int,
-        kernel: @escaping @differentiable(reverse) (Inputs8) -> [Float]
+        kernel: @escaping @Sendable @differentiable(reverse) (Inputs8) -> [Float]
     ) {
         Benchmark("zipWith8.\(name).value.n=\(n)") { benchmark, input in
             for _ in benchmark.scaledIterations {
@@ -98,7 +98,7 @@ let benchmarks: @Sendable () -> Void = {
     func addArity2Gradient(
         _ name: String,
         n: Int,
-        kernel: @escaping @differentiable(reverse) ([Float], [Float]) -> [Float]
+        kernel: @escaping @Sendable @differentiable(reverse) ([Float], [Float]) -> [Float]
     ) {
         Benchmark("zipWith2.\(name).gradient.n=\(n)") { benchmark, input in
             let (lhs, rhs, seed) = input
@@ -115,7 +115,7 @@ let benchmarks: @Sendable () -> Void = {
     func addArity8Gradient(
         _ name: String,
         n: Int,
-        kernel: @escaping @differentiable(reverse) (Inputs8) -> [Float]
+        kernel: @escaping @Sendable @differentiable(reverse) (Inputs8) -> [Float]
     ) {
         Benchmark("zipWith8.\(name).gradient.n=\(n)") { benchmark, input in
             let (inputs, seed) = input
