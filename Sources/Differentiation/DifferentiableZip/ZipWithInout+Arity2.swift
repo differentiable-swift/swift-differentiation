@@ -2,6 +2,7 @@
 import _Differentiation
 
 @inlinable
+@inline(always)
 public func differentiableZipWith<Inout, C2>(
     _ c1: inout Inout,
     _ c2: C2,

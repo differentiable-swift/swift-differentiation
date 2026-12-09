@@ -7,6 +7,7 @@ enum ZipWithInoutGenerator {
         import _Differentiation
 
         @inlinable
+        @inline(always)
         public func differentiableZipWith<Inout, \(arityRange.map { "C\($0)" }.joined(separator: ", "))>(
             _ c1: inout Inout,
         \(arityRange.map { "\(indent(1))_ c\($0): C\($0)" }.joined(separator: ",\n")),
